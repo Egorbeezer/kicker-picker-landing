@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Кикер Пикер: турниры по настольному футболу в Telegram</title>
+    <meta
+      name="description"
+      content="Организация турниров по кикеру без таблиц в Excel и бумажек: умная жеребьёвка Monster DYP, Whist, Швейцарка, Круговой, Last One Standing, live-таблица и плей-офф прямо в Telegram."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Кикер Пикер: турниры по кикеру в Telegram" />
+    <meta
+      property="og:description"
+      content="Жеребьёвка, столы, счёт и сетка плей-офф прямо в Telegram. Запустили турнир, кинули ссылку в чат, и через минуту все уже у столов."
+    />
+    <meta property="og:image" content="assets/hero-table.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#" class="brand" aria-label="Кикер Пикер, наверх">
+          <span class="brand-kicker">кикер</span><span class="brand-picker">пикер</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Навигация по странице">
+          <a href="#problems">Зачем это</a>
+          <a href="#formats">Форматы</a>
+          <a href="#features">Возможности</a>
+          <a href="#flow">Как проходит вечер</a>
+        </nav>
+
+        <a
+          href="https://t.me/kickerpickerbot"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm"
+          id="header-cta"
+        >
+          Открыть в Telegram
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1>Турниры по кикеру без таблиц в Excel и споров у стола</h1>
+            <p class="hero-lead">
+              Жеребьёвка, распределение по столам, счёт и сетка плей-офф прямо в Telegram.
+              Собрались в баре или офисе, кинули ссылку в общий чат, и через минуту каждый уже знает, с кем и за каким столом играет.
+            </p>
+            <div class="hero-actions">
+              <a
+                href="https://t.me/kickerpickerbot"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="hero-cta-tg"
+              >
+                Запустить в Telegram
+              </a>
+              <a href="#formats" class="btn btn-secondary" id="hero-cta-formats">
+                Выбрать формат
+              </a>
+            </div>
+            <p class="hero-note">
+              Бесплатно, без регистрации и установки отдельных приложений.
+            </p>
+          </div>
+
+          <div class="hero-media">
+            <img
+              src="assets/hero-table.jpg"
+              alt="Стол для настольного футбола в баре перед началом турнира"
+              class="hero-image"
+              width="1280"
+              height="720"
+            />
+            <div class="match-preview" aria-label="Пример карточки матча в приложении">
+              <div class="match-preview-top">
+                <span class="match-table">Стол 2 · Garlando</span>
+                <span class="match-round">Раунд 3</span>
+              </div>
+              <div class="match-preview-teams">
+                <div class="match-team">
+                  <span class="team-names">Артём + Лена</span>
+                  <span class="team-score is-win">5</span>
+                </div>
+                <div class="match-team">
+                  <span class="team-names">Дима + Саша</span>
+                  <span class="team-score">3</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="problems" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Знакомые проблемы, которые больше не тормозят вечер</h2>
+          </div>
+
+          <div class="cards-grid cards-2">
+            <article class="card">
+              <h3>Полчаса на сборы и списки на салфетках</h3>
+              <p>
+                Не нужно собирать имена в блокнот или править формулы в таблице на ноутбуке.
+                Игроки заходят в турнир сами по ссылке из чата, а тех, у кого нет Telegram под рукой, организатор добавляет как гостей за пару секунд.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Одни и те же пары третий раз подряд</h3>
+              <p>
+                Вручную сложно уследить, кто с кем уже играл. Алгоритм помнит прошлые матчи, старается не повторять напарников и соперников и при включённых корзинах не ставит двух новичков против двух профи.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Забытый счёт и поиски организатора</h3>
+              <p>
+                После партии не нужно бежать через весь зал к админу. Один игрок вводит счёт в телефоне, соперник подтверждает. Если матч затянулся, бот сам мягко напомнит записать результат.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Таблица только на одном ноутбуке</h3>
+              <p>
+                Все участники видят таблицу и сетку плей-офф у себя в телефоне. А по публичной live-ссылке её удобно вывести на экран в баре или скинуть болельщикам без Telegram.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="formats" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <h2>Семь форматов под любую компанию и настроение</h2>
+          </div>
+
+          <div class="formats-layout">
+            <div class="format-tabs" role="tablist" aria-label="Форматы турниров">
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                class="format-tab is-active"
+                data-format="monster"
+                id="tab-monster"
+              >
+                <span class="format-tab-title">Monster DYP</span>
+                <span class="format-tab-meta">Пары 2×2 · смена каждый раунд</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                class="format-tab"
+                data-format="whist"
+                id="tab-whist"
+              >
+                <span class="format-tab-title">Whist</span>
+                <span class="format-tab-meta">Пары 2×2 · строгий анти-повтор</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                class="format-tab"
+                data-format="classic"
+                id="tab-classic"
+              >
+                <span class="format-tab-title">Classic DYP</span>
+                <span class="format-tab-meta">Пары 2×2 · напарник на весь отбор</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                class="format-tab"
+                data-format="swiss"
+                id="tab-swiss"
+              >
+                <span class="format-tab-title">Швейцарка (Swiss)</span>
+                <span class="format-tab-meta">1×1 или 2×2 · равные с равными</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                class="format-tab"
+                data-format="round_robin"
+                id="tab-round_robin"
+              >
+                <span class="format-tab-title">Круговой (Round Robin)</span>
+                <span class="format-tab-meta">1×1 или 2×2 · каждый с каждым</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                class="format-tab"
+                data-format="last_one_standing"
+                id="tab-last_one_standing"
+              >
+                <span class="format-tab-title">Last One Standing</span>
+                <span class="format-tab-meta">На жизни · выбывает проигравший</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                class="format-tab"
+                data-format="elimination"
+                id="tab-elimination"
+              >
+                <span class="format-tab-title">Сразу Плей-офф</span>
+                <span class="format-tab-meta">Олимпийская сетка без отбора</span>
+              </button>
+            </div>
+
+            <div class="format-detail" id="format-detail" role="tabpanel" aria-live="polite">
+              <div class="format-detail-head">
+                <h3 id="format-title">Monster DYP</h3>
+                <span class="format-badge" id="format-badge">Пары 2×2, корзины</span>
+              </div>
+              <p class="format-desc" id="format-desc">
+                Перед каждой новой игрой все меняются напарниками. Программа следит, чтобы вы как можно реже играли с одним и тем же партнёром и против одних и тех же соперников.
+              </p>
+              <div class="format-boxes">
+                <div class="format-box">
+                  <div class="format-box-label">Как это выглядит на деле</div>
+                  <p id="format-example">
+                    В 1-й игре Ваня играет с Петей, во 2-й с Машей, в 3-й с Олей. Очки идут в личный зачёт каждого игрока.
+                  </p>
+                </div>
+                <div class="format-box">
+                  <div class="format-box-label">Когда выбирать</div>
+                  <p id="format-best">
+                    Для дружных тусовок и вечерних встреч в баре, где важно пообщаться и выяснить самого универсального игрока.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Всё, что нужно на реальном турнире</h2>
+          </div>
+
+          <div class="cards-grid cards-3">
+            <article class="card">
+              <h3>Скользящие столы</h3>
+              <p>
+                В режиме Rolling Tables не нужно ждать, пока доиграет самый долгий матч за соседним столом. Освободился стол: игроки сразу получают следующую пару.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Баланс по уровню и позициям</h3>
+              <p>
+                Можно делить участников на корзины, учитывать разряд от новичка до мастера и позицию за столом, чтобы нападающий чаще вставал в пару с защитником.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Плей-офф до Top-32</h3>
+              <p>
+                Сетка на выбывание с матчем за 3-е место, форматом 1 игры или серии до 2 побед (Bo3) и возможностью поправить посев вручную перед стартом.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Настраиваемая таблица</h3>
+              <p>
+                Считает победы, средние очки, честное среднее с порогом игр, разницу голов, Бухгольц (BH₁, ØBH) и Зоннеборн–Бергер. Вы сами выбираете, какие колонки показывать и как сортировать.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Live-экран и PNG для чата</h3>
+              <p>
+                Публичная трансляция открывается в любом браузере, а итоговую таблицу, сетку плей-офф и подиум можно сохранить в PNG одной кнопкой и закинуть в канал.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Клубы, столы, взносы и монетка</h3>
+              <p>
+                Сохраняет площадки и бренды столов (Garlando, Leonhart, Tornado), позволяет отключить сломанный стол, отмечать взносы и даже подбросить монетку перед подачей.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="flow" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <h2>Как проходит обычный вечер</h2>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-tag">Перед стартом</div>
+              <h3>Создаёте турнир и кидаете ссылку в чат</h3>
+              <p>
+                Выбираете формат, число столов и бар. Участники переходят по ссылке прямо в Telegram, отмечают уровень или позицию и попадают в список.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-tag">Во время игр</div>
+              <h3>Бот зовёт к столу, игроки сами пишут счёт</h3>
+              <p>
+                Жребий распределяет пары и отправляет уведомления. После матча счёт вводится с телефона, а второй игрок подтверждает его одним нажатием.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-tag">В финале</div>
+              <h3>Открываете плей-офф и выгружаете итоги</h3>
+              <p>
+                Когда отбор сыгран, запускаете сетку на вылет. В конце вечера сохраняете красивую таблицу и подиум картинкой для отчёта в группе.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section cta-section">
+        <div class="container">
+          <div class="cta-card">
+            <div class="cta-copy">
+              <h2>Соберите следующий турнир без суеты</h2>
+              <p>
+                Откройте бота в Telegram, создайте тестовый турнир за минуту и посмотрите, как всё работает на практике. Если останутся вопросы, можно написать напрямую в поддержку.
+              </p>
+            </div>
+            <div class="cta-actions">
+              <a
+                href="https://t.me/kickerpickerbot"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="footer-cta-tg"
+              >
+                Открыть @kickerpickerbot
+              </a>
+              <a
+                href="https://live.djbeezer.su"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+                id="footer-cta-live"
+              >
+                Live-трансляция
+              </a>
+              <a
+                href="https://t.me/kickerpickersupportbot"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+                id="footer-cta-support"
+              >
+                Поддержка
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand">
+            <span class="brand-kicker">кикер</span><span class="brand-picker">пикер</span>
+          </span>
+          <span class="footer-copy">Турниры по настольному футболу в Telegram</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="https://t.me/kickerpickerbot" target="_blank" rel="noopener noreferrer">@kickerpickerbot</a>
+          <a href="https://t.me/kickerpickersupportbot" target="_blank" rel="noopener noreferrer">@kickerpickersupportbot</a>
+          <a href="https://github.com/Egorbeezer/kicker-picker" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
