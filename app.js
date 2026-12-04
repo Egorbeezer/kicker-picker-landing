@@ -94,3 +94,26 @@ tabs.forEach((tab) => {
     if (key) selectFormat(key);
   });
 });
+
+const heroStage = document.getElementById('hero-stage');
+const heroImage = document.getElementById('hero-image');
+const heroThumbs = document.querySelectorAll('.hero-thumb');
+
+heroThumbs.forEach((thumb) => {
+  thumb.addEventListener('click', () => {
+    const src = thumb.dataset.src;
+    const alt = thumb.dataset.alt || '';
+    const fit = thumb.dataset.fit || 'cover';
+    if (!src || !heroImage) return;
+
+    heroImage.setAttribute('src', src);
+    heroImage.setAttribute('alt', alt);
+    if (heroStage) {
+      heroStage.classList.toggle('is-contain', fit === 'contain');
+    }
+
+    heroThumbs.forEach((btn) => {
+      btn.classList.toggle('is-active', btn === thumb);
+    });
+  });
+});

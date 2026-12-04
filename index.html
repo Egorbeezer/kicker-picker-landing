@@ -14,7 +14,7 @@
       property="og:description"
       content="Жеребьёвка, столы, счёт и сетка плей-офф прямо в Telegram. Запустили турнир, кинули ссылку в чат, и через минуту все уже у столов."
     />
-    <meta property="og:image" content="assets/hero-table.jpg" />
+    <meta property="og:image" content="assets/garlando-3.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -78,28 +78,64 @@
           </div>
 
           <div class="hero-media">
-            <img
-              src="assets/hero-table.jpg"
-              alt="Стол для настольного футбола в баре перед началом турнира"
-              class="hero-image"
-              width="1280"
-              height="720"
-            />
-            <div class="match-preview" aria-label="Пример карточки матча в приложении">
-              <div class="match-preview-top">
-                <span class="match-table">Стол 2 · Garlando</span>
-                <span class="match-round">Раунд 3</span>
-              </div>
-              <div class="match-preview-teams">
-                <div class="match-team">
-                  <span class="team-names">Артём + Лена</span>
-                  <span class="team-score is-win">5</span>
+            <div class="hero-stage" id="hero-stage">
+              <img
+                src="assets/garlando-3.jpg"
+                alt="Стол Garlando Pro Champion: вид вдоль игрового поля"
+                class="hero-image"
+                id="hero-image"
+                width="1280"
+                height="880"
+              />
+              <div class="match-preview" aria-label="Пример карточки матча в приложении">
+                <div class="match-preview-top">
+                  <span class="match-table">Стол 2 · Garlando Pro Champion</span>
+                  <span class="match-round">Раунд 3</span>
                 </div>
-                <div class="match-team">
-                  <span class="team-names">Дима + Саша</span>
-                  <span class="team-score">3</span>
+                <div class="match-preview-teams">
+                  <div class="match-team">
+                    <span class="team-names">Артём + Лена</span>
+                    <span class="team-score is-win">5</span>
+                  </div>
+                  <div class="match-team">
+                    <span class="team-names">Дима + Саша</span>
+                    <span class="team-score">3</span>
+                  </div>
                 </div>
               </div>
+            </div>
+
+            <div class="hero-thumbs" role="group" aria-label="Фотографии стола Garlando Pro Champion">
+              <button
+                type="button"
+                class="hero-thumb is-active"
+                data-src="assets/garlando-3.jpg"
+                data-alt="Стол Garlando Pro Champion: вид вдоль игрового поля"
+                data-fit="cover"
+                aria-label="Показать игровое поле"
+              >
+                <img src="assets/garlando-3.jpg" alt="" />
+              </button>
+              <button
+                type="button"
+                class="hero-thumb is-light"
+                data-src="assets/garlando-1.jpg"
+                data-alt="Стол Garlando Pro Champion целиком"
+                data-fit="contain"
+                aria-label="Показать стол целиком"
+              >
+                <img src="assets/garlando-1.jpg" alt="" />
+              </button>
+              <button
+                type="button"
+                class="hero-thumb"
+                data-src="assets/garlando-4.jpg"
+                data-alt="Механический счётчик голов на столе Garlando Pro Champion"
+                data-fit="cover"
+                aria-label="Показать счётчик голов"
+              >
+                <img src="assets/garlando-4.jpg" alt="" />
+              </button>
             </div>
           </div>
         </div>
