@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Прошедшие турниры: Кикер Пикер</title>
+    <meta
+      name="description"
+      content="Live-ссылки на завершённые турниры по кикеру в Кикер Пикере с делением по городам и площадкам."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="Кикер Пикер, на главную">
+          <span class="brand-kicker">кикер</span><span class="brand-picker">пикер</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Навигация по сайту">
+          <a href="index.html#problems">Зачем это</a>
+          <a href="index.html#formats">Форматы</a>
+          <a href="index.html#features">Возможности</a>
+          <a href="index.html#flow">Как всё проходит</a>
+          <a href="tournaments.html" class="is-current">Турниры</a>
+        </nav>
+
+        <a
+          href="https://t.me/kickerpickerbot"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm"
+          id="archive-header-cta"
+        >
+          Открыть в Telegram
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="archive-hero">
+        <div class="container">
+          <h1>Прошедшие турниры</h1>
+          <p class="hero-lead">
+            Live-ссылки на завершённые турниры по городам и площадкам. Можно открыть турнирную таблицу, сетку плей-офф и итоги в любом браузере.
+          </p>
+
+          <div class="archive-controls" aria-label="Фильтры турниров">
+            <div class="filter-group">
+              <label for="archive-search" class="filter-label">Поиск по названию или площадке</label>
+              <input
+                type="search"
+                id="archive-search"
+                class="filter-input"
+                placeholder="Например: Monster DYP или Летучая мышь"
+              />
+            </div>
+
+            <div class="filter-group">
+              <label for="archive-city" class="filter-label">Город</label>
+              <select id="archive-city" class="filter-select">
+                <option value="">Все города</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="archive-venue" class="filter-label">Площадка</label>
+              <select id="archive-venue" class="filter-select">
+                <option value="">Все площадки</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container" id="archive-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">
+            <span class="brand-kicker">кикер</span><span class="brand-picker">пикер</span>
+          </a>
+          <span class="footer-copy">Турниры по настольному футболу в Telegram</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="index.html">Главная</a>
+          <a href="https://t.me/kickerpickerbot" target="_blank" rel="noopener noreferrer">@kickerpickerbot</a>
+          <a href="https://t.me/kickerpickersupportbot" target="_blank" rel="noopener noreferrer">@kickerpickersupportbot</a>
+          <a href="https://github.com/Egorbeezer/kicker-picker" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="tournaments.js"></script>
+  </body>
+</html>
