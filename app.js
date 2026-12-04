@@ -95,25 +95,41 @@ tabs.forEach((tab) => {
   });
 });
 
-const heroStage = document.getElementById('hero-stage');
-const heroImage = document.getElementById('hero-image');
-const heroThumbs = document.querySelectorAll('.hero-thumb');
+const SCREENS = {
+  match: {
+    src: 'assets/screen-match.png',
+    alt: 'Экран текущего матча в Кикер Пикере: ввод счёта и бросок монетки',
+  },
+  table: {
+    src: 'assets/screen-table.png',
+    alt: 'Турнирная таблица с приоритетом сортировки и таймингами турнира',
+  },
+  playoff: {
+    src: 'assets/screen-playoff.png',
+    alt: 'Сетка плей-офф с полуфиналами, финалом и матчем за 3-е место',
+  },
+  admin: {
+    src: 'assets/screen-admin.png',
+    alt: 'Панель организатора: матчи раунда, столы и быстрый ввод счёта',
+  },
+};
 
-heroThumbs.forEach((thumb) => {
-  thumb.addEventListener('click', () => {
-    const src = thumb.dataset.src;
-    const alt = thumb.dataset.alt || '';
-    const fit = thumb.dataset.fit || 'cover';
-    if (!src || !heroImage) return;
+const screenTabs = document.querySelectorAll('.screen-tab');
+const heroScreenImg = document.getElementById('hero-screen-img');
 
-    heroImage.setAttribute('src', src);
-    heroImage.setAttribute('alt', alt);
-    if (heroStage) {
-      heroStage.classList.toggle('is-contain', fit === 'contain');
-    }
+screenTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const key = tab.dataset.screen;
+    const item = key ? SCREENS[key] : null;
+    if (!item || !heroScreenImg) return;
 
-    heroThumbs.forEach((btn) => {
-      btn.classList.toggle('is-active', btn === thumb);
+    heroScreenImg.setAttribute('src', item.src);
+    heroScreenImg.setAttribute('alt', item.alt);
+
+    screenTabs.forEach((btn) => {
+      const active = btn === tab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
     });
   });
 });
