@@ -26,6 +26,28 @@ function formatDateRu(isoDate) {
   return dt.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+function formatTournamentDate(item) {
+  const ms = Number(item.scheduledAt);
+  if (ms) {
+    const dt = new Date(ms);
+    const d = dt.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' });
+    const t = dt.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    return `${d}, ${t}`;
+  }
+  return formatDateRu(item.date);
+}
+
+function classifyTournament(item) {
+  if (!item.status || item.status === 'FINISHED') return 'finished';
+  const ms = Number(item.scheduledAt);
+  if (item.status === 'REGISTRATION' && ms) {
+    const startOfTomorrow = new Date();
+    startOfTomorrow.setHours(24, 0, 0, 0);
+    if (ms >= startOfTomorrow.getTime()) return 'upcoming';
+  }
+  return 'live';
+}
+
 function pluralTournaments(n) {
   const mod10 = n % 10;
   const mod100 = n % 100;
@@ -255,8 +277,8 @@ function renderList() {
   if (allTournaments.length === 0) {
     renderStatusBar(0);
     renderEmpty(
-      'Пока нет завершённых турниров',
-      'Как только организатор завершит турнир с включённой Live-трансляцией, ссылка автоматически появится здесь.'
+      'Пока нет турниров',
+      'Как только организатор создаст турнир с включённой Live-трансляцией, он автоматически появится здесь.'
     );
     return;
   }
@@ -273,6 +295,30 @@ function renderList() {
     return;
   }
 
+  const sections = [
+    { key: 'live', title: 'Текущие турниры' },
+    { key: 'upcoming', title: 'Запланированные турниры' },
+    { key: 'finished', title: 'Прошедшие турниры' },
+  ];
+  listEl.innerHTML = '';
+  for (const sec of sections) {
+    let items = filtered.filter((i) => classifyTournament(i) === sec.key);
+    if (items.length === 0) continue;
+    if (sec.key === 'upcoming') {
+      items = items.slice().sort((x, y) => (Number(x.scheduledAt) || 0) - (Number(y.scheduledAt) || 0));
+    }
+    const wrap = document.createElement('section');
+    wrap.className = 'status-section';
+    const head = document.createElement('h2');
+    head.className = `status-section-title is-${sec.key}`;
+    head.textContent = sec.title;
+    wrap.appendChild(head);
+    renderCityGroups(items, wrap);
+    listEl.appendChild(wrap);
+  }
+}
+
+function renderCityGroups(filtered, container) {
   const byCity = new Map();
   for (const item of filtered) {
     const city = item.city || 'Без города';
@@ -282,8 +328,6 @@ function renderList() {
     if (!byVenue.has(venue)) byVenue.set(venue, []);
     byVenue.get(venue).push(item);
   }
-
-  listEl.innerHTML = '';
 
   for (const [city, venuesMap] of byCity.entries()) {
     const citySection = document.createElement('section');
@@ -343,7 +387,14 @@ function renderList() {
 
         const dateEl = document.createElement('span');
         dateEl.className = 'archive-date';
-        dateEl.textContent = formatDateRu(t.date);
+        dateEl.textContent = formatTournamentDate(t);
+        const kind = classifyTournament(t);
+        if (kind !== 'finished') {
+          const badge = document.createElement('span');
+          badge.className = `archive-status-chip is-${kind}`;
+          badge.textContent = kind === 'live' ? 'Идёт сейчас' : 'Скоро';
+          topRow.appendChild(badge);
+        }
         topRow.appendChild(dateEl);
 
         const titleEl = document.createElement('h3');
@@ -355,7 +406,7 @@ function renderList() {
 
         const playersEl = document.createElement('span');
         playersEl.className = 'archive-players';
-        playersEl.textContent = t.playersCount ? `${t.playersCount} участн.` : 'Итоги';
+        playersEl.textContent = t.playersCount ? `${t.playersCount} участн.` : kind === 'finished' ? 'Итоги' : 'Регистрация';
         bottomRow.appendChild(playersEl);
 
         const btn = document.createElement('a');
@@ -376,7 +427,7 @@ function renderList() {
       citySection.appendChild(venueBlock);
     }
 
-    listEl.appendChild(citySection);
+    container.appendChild(citySection);
   }
 }
 
