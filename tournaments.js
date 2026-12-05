@@ -295,27 +295,16 @@ function renderList() {
     return;
   }
 
-  const sections = [
-    { key: 'live', title: 'Текущие турниры' },
-    { key: 'upcoming', title: 'Запланированные турниры' },
-    { key: 'finished', title: 'Прошедшие турниры' },
-  ];
+  const rank = { live: 0, upcoming: 1, finished: 2 };
+  const sorted = filtered.slice().sort((x, y) => {
+    const kx = classifyTournament(x);
+    const ky = classifyTournament(y);
+    if (kx !== ky) return rank[kx] - rank[ky];
+    if (kx === 'upcoming') return (Number(x.scheduledAt) || 0) - (Number(y.scheduledAt) || 0);
+    return 0;
+  });
   listEl.innerHTML = '';
-  for (const sec of sections) {
-    let items = filtered.filter((i) => classifyTournament(i) === sec.key);
-    if (items.length === 0) continue;
-    if (sec.key === 'upcoming') {
-      items = items.slice().sort((x, y) => (Number(x.scheduledAt) || 0) - (Number(y.scheduledAt) || 0));
-    }
-    const wrap = document.createElement('section');
-    wrap.className = 'status-section';
-    const head = document.createElement('h2');
-    head.className = `status-section-title is-${sec.key}`;
-    head.textContent = sec.title;
-    wrap.appendChild(head);
-    renderCityGroups(items, wrap);
-    listEl.appendChild(wrap);
-  }
+  renderCityGroups(sorted, listEl);
 }
 
 function renderCityGroups(filtered, container) {
@@ -389,10 +378,10 @@ function renderCityGroups(filtered, container) {
         dateEl.className = 'archive-date';
         dateEl.textContent = formatTournamentDate(t);
         const kind = classifyTournament(t);
-        if (kind !== 'finished') {
+        {
           const badge = document.createElement('span');
           badge.className = `archive-status-chip is-${kind}`;
-          badge.textContent = kind === 'live' ? 'Идёт сейчас' : 'Скоро';
+          badge.textContent = kind === 'live' ? 'Идёт сейчас' : kind === 'upcoming' ? 'Скоро' : 'Завершён';
           topRow.appendChild(badge);
         }
         topRow.appendChild(dateEl);

@@ -1079,3 +1079,4 @@ p {
   color: var(--accent, inherit);
 }
 .archive-status-chip.is-live { background: var(--accent, #2a7); color: #fff; }
+.archive-status-chip.is-finished { background: rgba(0, 0, 0, 0.06); color: var(--muted, inherit); }
