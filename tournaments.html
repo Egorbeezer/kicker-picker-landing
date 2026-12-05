@@ -46,34 +46,89 @@
     <main>
       <section class="archive-hero">
         <div class="container">
-          <h1>Прошедшие турниры</h1>
-          <p class="hero-lead">
-            Live-ссылки на завершённые турниры по городам и площадкам. Можно открыть турнирную таблицу, сетку плей-офф и итоги в любом браузере.
-          </p>
+          <div class="archive-header-row">
+            <div>
+              <h1>Прошедшие турниры</h1>
+              <p class="hero-lead">
+                Live-ссылки на завершённые турниры по городам и площадкам. Турнирная таблица, сетка плей-офф и итоги открываются в любом браузере.
+              </p>
+            </div>
+          </div>
 
-          <div class="archive-controls" aria-label="Фильтры турниров">
-            <div class="filter-group">
-              <label for="archive-search" class="filter-label">Поиск по названию или площадке</label>
-              <input
-                type="search"
-                id="archive-search"
-                class="filter-input"
-                placeholder="Например: Monster DYP или Летучая мышь"
-              />
+          <div class="filter-dock" aria-label="Фильтры турниров">
+            <div class="filter-top-row">
+              <div class="search-field">
+                <svg
+                  class="search-icon"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input
+                  type="search"
+                  id="archive-search"
+                  class="search-input"
+                  aria-label="Поиск по названию, городу или площадке"
+                  placeholder="Поиск по названию, городу или площадке"
+                />
+                <button
+                  type="button"
+                  id="archive-search-clear"
+                  class="search-clear"
+                  aria-label="Очистить поиск"
+                  hidden
+                >
+                  ×
+                </button>
+                <kbd class="search-kbd" aria-hidden="true">/</kbd>
+              </div>
+
+              <div class="sort-segmented" role="group" aria-label="Сортировка турниров">
+                <button
+                  type="button"
+                  class="sort-btn is-active"
+                  data-sort="newest"
+                  aria-pressed="true"
+                >
+                  Сначала новые
+                </button>
+                <button
+                  type="button"
+                  class="sort-btn"
+                  data-sort="players"
+                  aria-pressed="false"
+                >
+                  По участникам
+                </button>
+              </div>
             </div>
 
-            <div class="filter-group">
-              <label for="archive-city" class="filter-label">Город</label>
-              <select id="archive-city" class="filter-select">
-                <option value="">Все города</option>
-              </select>
+            <div class="filter-facets" id="archive-facets" hidden>
+              <div class="facet-row">
+                <span class="facet-label">Города</span>
+                <div class="chip-rail" id="archive-city-chips" role="group" aria-label="Фильтр по городу"></div>
+              </div>
+
+              <div class="facet-row" id="archive-venue-row" hidden>
+                <span class="facet-label">Площадки</span>
+                <div class="chip-rail" id="archive-venue-chips" role="group" aria-label="Фильтр по площадке"></div>
+              </div>
             </div>
 
-            <div class="filter-group">
-              <label for="archive-venue" class="filter-label">Площадка</label>
-              <select id="archive-venue" class="filter-select">
-                <option value="">Все площадки</option>
-              </select>
+            <div class="filter-status-bar" id="archive-status-bar" hidden>
+              <span class="filter-count" id="archive-count"></span>
+              <button type="button" id="archive-reset" class="reset-link" hidden>
+                Сбросить фильтры
+              </button>
             </div>
           </div>
         </div>

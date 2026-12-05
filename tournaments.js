@@ -1,72 +1,210 @@
 const ARCHIVE_ENDPOINT = 'https://textdb.dev/api/data/kp_tournaments_archive_v1';
-
-/**
- * Дополнительные турниры, добавленные вручную (объединяются с автоматическим архивом).
- */
 const MANUAL_TOURNAMENTS = [];
 
 let allTournaments = [...MANUAL_TOURNAMENTS];
 let isLoading = true;
+let selectedCity = '';
+let selectedVenue = '';
+let selectedSort = 'newest';
 
 const searchEl = document.getElementById('archive-search');
-const cityEl = document.getElementById('archive-city');
-const venueEl = document.getElementById('archive-venue');
+const searchClearEl = document.getElementById('archive-search-clear');
+const facetsEl = document.getElementById('archive-facets');
+const cityChipsEl = document.getElementById('archive-city-chips');
+const venueRowEl = document.getElementById('archive-venue-row');
+const venueChipsEl = document.getElementById('archive-venue-chips');
+const statusBarEl = document.getElementById('archive-status-bar');
+const countEl = document.getElementById('archive-count');
+const resetEl = document.getElementById('archive-reset');
+const sortBtns = document.querySelectorAll('.sort-btn');
 const listEl = document.getElementById('archive-list');
 
 function formatDateRu(isoDate) {
   if (!isoDate) return '';
   const dt = new Date(`${isoDate}T00:00:00`);
   if (Number.isNaN(dt.getTime())) return isoDate;
-  return dt.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+  return dt.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-function uniqueSorted(values) {
-  return Array.from(new Set(values.filter(Boolean))).sort((a, b) => a.localeCompare(b, 'ru'));
+function pluralTournaments(n) {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return `${n} турнир`;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} турнира`;
+  return `${n} турниров`;
 }
 
-function populateFilters() {
-  if (!cityEl || !venueEl) return;
-
-  const prevCity = cityEl.value;
-  const cities = uniqueSorted(allTournaments.map((t) => t.city));
-  cityEl.innerHTML = '<option value="">Все города</option>';
-  cities.forEach((city) => {
-    const opt = document.createElement('option');
-    opt.value = city;
-    opt.textContent = city;
-    cityEl.appendChild(opt);
+function countBy(items, keyFn) {
+  const map = new Map();
+  for (const item of items) {
+    const key = keyFn(item);
+    if (!key) continue;
+    map.set(key, (map.get(key) || 0) + 1);
+  }
+  return Array.from(map.entries()).sort((a, b) => {
+    if (b[1] !== a[1]) return b[1] - a[1];
+    return a[0].localeCompare(b[0], 'ru');
   });
+}
 
-  if (cities.includes(prevCity)) {
-    cityEl.value = prevCity;
+function createChip({ label, count, active, onClick }) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = `filter-chip${active ? ' is-active' : ''}`;
+  btn.setAttribute('aria-pressed', String(active));
+
+  const labelSpan = document.createElement('span');
+  labelSpan.textContent = label;
+  btn.appendChild(labelSpan);
+
+  if (typeof count === 'number') {
+    const countSpan = document.createElement('span');
+    countSpan.className = 'chip-count';
+    countSpan.textContent = String(count);
+    btn.appendChild(countSpan);
   }
 
-  updateVenueOptions();
+  btn.addEventListener('click', onClick);
+  return btn;
 }
 
-function updateVenueOptions() {
-  if (!cityEl || !venueEl) return;
-  const selectedCity = cityEl.value;
-  const prevVenue = venueEl.value;
+function renderFacets() {
+  if (!facetsEl || !cityChipsEl || !venueRowEl || !venueChipsEl) return;
 
-  const venues = uniqueSorted(
-    allTournaments.filter((t) => !selectedCity || t.city === selectedCity).map((t) => t.venue)
+  if (allTournaments.length === 0) {
+    facetsEl.hidden = true;
+    return;
+  }
+
+  facetsEl.hidden = false;
+  cityChipsEl.innerHTML = '';
+
+  const cityEntries = countBy(allTournaments, (t) => t.city);
+  cityChipsEl.appendChild(
+    createChip({
+      label: 'Все города',
+      count: allTournaments.length,
+      active: selectedCity === '',
+      onClick: () => {
+        selectedCity = '';
+        selectedVenue = '';
+        renderAll();
+      },
+    })
   );
 
-  venueEl.innerHTML = '<option value="">Все площадки</option>';
-  venues.forEach((venue) => {
-    const opt = document.createElement('option');
-    opt.value = venue;
-    opt.textContent = venue;
-    venueEl.appendChild(opt);
-  });
+  for (const [city, count] of cityEntries) {
+    cityChipsEl.appendChild(
+      createChip({
+        label: city,
+        count,
+        active: selectedCity === city,
+        onClick: () => {
+          selectedCity = selectedCity === city ? '' : city;
+          selectedVenue = '';
+          renderAll();
+        },
+      })
+    );
+  }
 
-  if (venues.includes(prevVenue)) {
-    venueEl.value = prevVenue;
+  const cityScoped = selectedCity
+    ? allTournaments.filter((t) => t.city === selectedCity)
+    : allTournaments;
+  const venueEntries = countBy(cityScoped, (t) => t.venue);
+
+  if (venueEntries.length <= 1) {
+    venueRowEl.hidden = true;
+    venueChipsEl.innerHTML = '';
+    return;
+  }
+
+  venueRowEl.hidden = false;
+  venueChipsEl.innerHTML = '';
+
+  venueChipsEl.appendChild(
+    createChip({
+      label: 'Все площадки',
+      count: cityScoped.length,
+      active: selectedVenue === '',
+      onClick: () => {
+        selectedVenue = '';
+        renderAll();
+      },
+    })
+  );
+
+  for (const [venue, count] of venueEntries) {
+    venueChipsEl.appendChild(
+      createChip({
+        label: venue,
+        count,
+        active: selectedVenue === venue,
+        onClick: () => {
+          selectedVenue = selectedVenue === venue ? '' : venue;
+          renderAll();
+        },
+      })
+    );
   }
 }
 
-function renderEmpty(title, message) {
+function getFiltered() {
+  const query = (searchEl?.value || '').trim().toLowerCase();
+  return allTournaments
+    .filter((item) => {
+      if (selectedCity && item.city !== selectedCity) return false;
+      if (selectedVenue && item.venue !== selectedVenue) return false;
+      if (query) {
+        const hay = `${item.title} ${item.venue} ${item.city} ${item.format} ${item.address || ''}`.toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    })
+    .slice()
+    .sort((a, b) => {
+      if (selectedSort === 'players') {
+        const diff = (Number(b.playersCount) || 0) - (Number(a.playersCount) || 0);
+        if (diff !== 0) return diff;
+      }
+      return (Number(b.finishedAt) || 0) - (Number(a.finishedAt) || 0);
+    });
+}
+
+function renderStatusBar(filteredCount) {
+  if (!statusBarEl || !countEl || !resetEl) return;
+
+  const hasFilters = Boolean(selectedCity || selectedVenue || (searchEl?.value || '').trim());
+  if (allTournaments.length === 0 || isLoading) {
+    statusBarEl.hidden = true;
+    return;
+  }
+
+  statusBarEl.hidden = false;
+  countEl.textContent = `Найдено: ${pluralTournaments(filteredCount)}`;
+  resetEl.hidden = !hasFilters;
+}
+
+function renderSkeleton() {
+  if (!listEl) return;
+  listEl.innerHTML = '';
+  const grid = document.createElement('div');
+  grid.className = 'cards-grid cards-2';
+  for (let i = 0; i < 4; i++) {
+    const sk = document.createElement('div');
+    sk.className = 'card skeleton-card';
+    sk.setAttribute('aria-hidden', 'true');
+    sk.innerHTML = `
+      <div class="skeleton-line skeleton-sm"></div>
+      <div class="skeleton-line skeleton-lg"></div>
+      <div class="skeleton-line skeleton-md"></div>
+    `;
+    grid.appendChild(sk);
+  }
+  listEl.appendChild(grid);
+}
+
+function renderEmpty(title, message, showReset = false) {
   if (!listEl) return;
   listEl.innerHTML = '';
 
@@ -81,14 +219,27 @@ function renderEmpty(title, message) {
   p.textContent = message;
   wrap.appendChild(p);
 
+  const actions = document.createElement('div');
+  actions.className = 'archive-empty-actions';
+
+  if (showReset) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-secondary';
+    btn.textContent = 'Сбросить фильтры';
+    btn.addEventListener('click', resetFilters);
+    actions.appendChild(btn);
+  }
+
   const link = document.createElement('a');
   link.href = 'https://t.me/kickerpickerbot';
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   link.className = 'btn btn-primary';
   link.textContent = 'Открыть @kickerpickerbot';
-  wrap.appendChild(link);
+  actions.appendChild(link);
 
+  wrap.appendChild(actions);
   listEl.appendChild(wrap);
 }
 
@@ -96,18 +247,13 @@ function renderList() {
   if (!listEl) return;
 
   if (isLoading) {
-    listEl.innerHTML = '';
-    const box = document.createElement('div');
-    box.className = 'archive-empty';
-    const p = document.createElement('p');
-    p.style.marginBottom = '0';
-    p.textContent = 'Загружаем список прошедших турниров...';
-    box.appendChild(p);
-    listEl.appendChild(box);
+    renderSkeleton();
+    renderStatusBar(0);
     return;
   }
 
   if (allTournaments.length === 0) {
+    renderStatusBar(0);
     renderEmpty(
       'Пока нет завершённых турниров',
       'Как только организатор завершит турнир с включённой Live-трансляцией, ссылка автоматически появится здесь.'
@@ -115,24 +261,14 @@ function renderList() {
     return;
   }
 
-  const query = (searchEl?.value || '').trim().toLowerCase();
-  const cityFilter = cityEl?.value || '';
-  const venueFilter = venueEl?.value || '';
-
-  const filtered = allTournaments.filter((item) => {
-    if (cityFilter && item.city !== cityFilter) return false;
-    if (venueFilter && item.venue !== venueFilter) return false;
-    if (query) {
-      const hay = `${item.title} ${item.venue} ${item.city} ${item.format}`.toLowerCase();
-      if (!hay.includes(query)) return false;
-    }
-    return true;
-  });
+  const filtered = getFiltered();
+  renderStatusBar(filtered.length);
 
   if (filtered.length === 0) {
     renderEmpty(
       'Ничего не найдено',
-      'По выбранным фильтрам турниров не нашлось. Попробуйте сбросить город или поиск.'
+      'По выбранным фильтрам турниров не нашлось. Попробуйте сбросить город, площадку или поиск.',
+      true
     );
     return;
   }
@@ -153,10 +289,22 @@ function renderList() {
     const citySection = document.createElement('section');
     citySection.className = 'city-group';
 
+    const cityHead = document.createElement('div');
+    cityHead.className = 'city-head';
+
     const cityTitle = document.createElement('h2');
     cityTitle.className = 'city-title';
     cityTitle.textContent = city;
-    citySection.appendChild(cityTitle);
+    cityHead.appendChild(cityTitle);
+
+    let totalInCity = 0;
+    for (const arr of venuesMap.values()) totalInCity += arr.length;
+    const cityCounter = document.createElement('span');
+    cityCounter.className = 'city-counter';
+    cityCounter.textContent = pluralTournaments(totalInCity);
+    cityHead.appendChild(cityCounter);
+
+    citySection.appendChild(cityHead);
 
     for (const [venue, items] of venuesMap.entries()) {
       const venueBlock = document.createElement('div');
@@ -181,43 +329,48 @@ function renderList() {
       const grid = document.createElement('div');
       grid.className = 'cards-grid cards-2';
 
-      items
-        .slice()
-        .sort((a, b) => (Number(b.finishedAt) || 0) - (Number(a.finishedAt) || 0))
-        .forEach((t) => {
-          const card = document.createElement('article');
-          card.className = 'card archive-card';
+      items.forEach((t) => {
+        const card = document.createElement('article');
+        card.className = 'card archive-card';
 
-          const body = document.createElement('div');
-          body.className = 'archive-card-body';
+        const topRow = document.createElement('div');
+        topRow.className = 'archive-card-top';
 
-          const metaEl = document.createElement('div');
-          metaEl.className = 'archive-meta';
-          metaEl.textContent = [
-            formatDateRu(t.date),
-            t.format,
-            t.playersCount ? `${t.playersCount} участн.` : '',
-          ]
-            .filter(Boolean)
-            .join(' · ');
+        const formatChip = document.createElement('span');
+        formatChip.className = 'archive-format-chip';
+        formatChip.textContent = t.format || 'Monster DYP';
+        topRow.appendChild(formatChip);
 
-          const titleEl = document.createElement('h3');
-          titleEl.textContent = t.title || 'Турнир';
+        const dateEl = document.createElement('span');
+        dateEl.className = 'archive-date';
+        dateEl.textContent = formatDateRu(t.date);
+        topRow.appendChild(dateEl);
 
-          body.appendChild(metaEl);
-          body.appendChild(titleEl);
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'archive-title';
+        titleEl.textContent = t.title || 'Турнир';
 
-          const btn = document.createElement('a');
-          btn.href = t.liveUrl;
-          btn.target = '_blank';
-          btn.rel = 'noopener noreferrer';
-          btn.className = 'btn btn-secondary btn-sm';
-          btn.textContent = 'Открыть Live';
+        const bottomRow = document.createElement('div');
+        bottomRow.className = 'archive-card-bottom';
 
-          card.appendChild(body);
-          card.appendChild(btn);
-          grid.appendChild(card);
-        });
+        const playersEl = document.createElement('span');
+        playersEl.className = 'archive-players';
+        playersEl.textContent = t.playersCount ? `${t.playersCount} участн.` : 'Итоги';
+        bottomRow.appendChild(playersEl);
+
+        const btn = document.createElement('a');
+        btn.href = t.liveUrl;
+        btn.target = '_blank';
+        btn.rel = 'noopener noreferrer';
+        btn.className = 'btn btn-secondary btn-sm';
+        btn.textContent = 'Открыть Live ↗';
+        bottomRow.appendChild(btn);
+
+        card.appendChild(topRow);
+        card.appendChild(titleEl);
+        card.appendChild(bottomRow);
+        grid.appendChild(card);
+      });
 
       venueBlock.appendChild(grid);
       citySection.appendChild(venueBlock);
@@ -227,8 +380,23 @@ function renderList() {
   }
 }
 
-async function loadArchive() {
+function renderAll() {
+  renderFacets();
   renderList();
+  if (searchClearEl) {
+    searchClearEl.hidden = !(searchEl?.value || '').length;
+  }
+}
+
+function resetFilters() {
+  selectedCity = '';
+  selectedVenue = '';
+  if (searchEl) searchEl.value = '';
+  renderAll();
+}
+
+async function loadArchive() {
+  renderAll();
   try {
     const res = await fetch(ARCHIVE_ENDPOINT, { cache: 'no-store' });
     if (res.ok) {
@@ -250,24 +418,51 @@ async function loadArchive() {
     console.warn('Archive load failed:', err);
   } finally {
     isLoading = false;
-    populateFilters();
-    renderList();
+    renderAll();
   }
 }
 
 loadArchive();
 
-if (cityEl) {
-  cityEl.addEventListener('change', () => {
-    updateVenueOptions();
-    renderList();
+if (searchEl) {
+  searchEl.addEventListener('input', renderAll);
+}
+
+if (searchClearEl) {
+  searchClearEl.addEventListener('click', () => {
+    if (searchEl) {
+      searchEl.value = '';
+      searchEl.focus();
+    }
+    renderAll();
   });
 }
 
-if (venueEl) {
-  venueEl.addEventListener('change', renderList);
+if (resetEl) {
+  resetEl.addEventListener('click', resetFilters);
 }
 
-if (searchEl) {
-  searchEl.addEventListener('input', renderList);
-}
+sortBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const mode = btn.dataset.sort;
+    if (!mode) return;
+    selectedSort = mode;
+    sortBtns.forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    renderList();
+  });
+});
+
+document.addEventListener('keydown', (e) => {
+  if (
+    e.key === '/' &&
+    document.activeElement !== searchEl &&
+    !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName || '')
+  ) {
+    e.preventDefault();
+    searchEl?.focus();
+  }
+});
