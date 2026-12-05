@@ -19,8 +19,20 @@ const resetEl = document.getElementById('archive-reset');
 const sortBtns = document.querySelectorAll('.sort-btn');
 const listEl = document.getElementById('archive-list');
 
+const DEFAULT_UTC_OFFSET_MIN = 180;
+const RU_MONTHS_SHORT = ['янв.', 'февр.', 'мар.', 'апр.', 'мая', 'июн.', 'июл.', 'авг.', 'сент.', 'окт.', 'нояб.', 'дек.'];
+
+function shiftToOffset(ms, offsetMin) {
+  const off = Number.isFinite(Number(offsetMin)) ? Number(offsetMin) : DEFAULT_UTC_OFFSET_MIN;
+  return new Date(Number(ms) + off * 60000);
+}
+
 function formatDateRu(isoDate) {
   if (!isoDate) return '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate).trim());
+  if (m) {
+    return `${Number(m[3])} ${RU_MONTHS_SHORT[Number(m[2]) - 1] || m[2]} ${m[1]} г.`;
+  }
   const dt = new Date(`${isoDate}T00:00:00`);
   if (Number.isNaN(dt.getTime())) return isoDate;
   return dt.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -29,10 +41,11 @@ function formatDateRu(isoDate) {
 function formatTournamentDate(item) {
   const ms = Number(item.scheduledAt);
   if (ms) {
-    const dt = new Date(ms);
-    const d = dt.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' });
-    const t = dt.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-    return `${d}, ${t}`;
+    const dt = shiftToOffset(ms, item.tzOffsetMin);
+    const d = `${dt.getUTCDate()} ${RU_MONTHS_SHORT[dt.getUTCMonth()]} ${dt.getUTCFullYear()} г.`;
+    const hh = String(dt.getUTCHours()).padStart(2, '0');
+    const mm = String(dt.getUTCMinutes()).padStart(2, '0');
+    return `${d}, ${hh}:${mm}`;
   }
   return formatDateRu(item.date);
 }
@@ -41,9 +54,10 @@ function classifyTournament(item) {
   if (!item.status || item.status === 'FINISHED') return 'finished';
   const ms = Number(item.scheduledAt);
   if (item.status === 'REGISTRATION' && ms) {
-    const startOfTomorrow = new Date();
-    startOfTomorrow.setHours(24, 0, 0, 0);
-    if (ms >= startOfTomorrow.getTime()) return 'upcoming';
+    const off = Number.isFinite(Number(item.tzOffsetMin)) ? Number(item.tzOffsetMin) : DEFAULT_UTC_OFFSET_MIN;
+    const itemDay = Math.floor((ms + off * 60000) / 86400000);
+    const today = Math.floor((Date.now() + off * 60000) / 86400000);
+    if (itemDay > today) return 'upcoming';
   }
   return 'live';
 }
