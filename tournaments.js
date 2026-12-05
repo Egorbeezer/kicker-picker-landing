@@ -404,6 +404,24 @@ function renderCityGroups(filtered, container) {
         btn.rel = 'noopener noreferrer';
         btn.className = 'btn btn-secondary btn-sm';
         btn.textContent = 'Открыть Live ↗';
+        if (kind !== 'finished' && t.id) {
+          const inviteUrl = `https://t.me/kickerpickerbot?start=${encodeURIComponent(t.id)}`;
+          const joinWrap = document.createElement('div');
+          joinWrap.className = 'archive-join';
+          const joinBtn = document.createElement('a');
+          joinBtn.href = inviteUrl;
+          joinBtn.target = '_blank';
+          joinBtn.rel = 'noopener noreferrer';
+          joinBtn.className = 'btn btn-primary btn-sm';
+          joinBtn.textContent = 'Присоединиться';
+          const joinLink = document.createElement('span');
+          joinLink.className = 'archive-join-link';
+          joinLink.textContent = inviteUrl.replace('https://', '');
+          joinWrap.appendChild(joinBtn);
+          joinWrap.appendChild(joinLink);
+          card.dataset.join = '1';
+          bottomRow.appendChild(joinWrap);
+        }
         bottomRow.appendChild(btn);
 
         card.appendChild(topRow);
