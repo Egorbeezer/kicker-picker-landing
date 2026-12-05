@@ -404,25 +404,19 @@ function renderCityGroups(filtered, container) {
         btn.rel = 'noopener noreferrer';
         btn.className = 'btn btn-secondary btn-sm';
         btn.textContent = 'Открыть Live ↗';
+        const actions = document.createElement('div');
+        actions.className = 'archive-actions';
         if (kind !== 'finished' && t.id) {
-          const inviteUrl = `https://t.me/kickerpickerbot?start=${encodeURIComponent(t.id)}`;
-          const joinWrap = document.createElement('div');
-          joinWrap.className = 'archive-join';
           const joinBtn = document.createElement('a');
-          joinBtn.href = inviteUrl;
+          joinBtn.href = `https://t.me/kickerpickerbot?start=${encodeURIComponent(t.id)}`;
           joinBtn.target = '_blank';
           joinBtn.rel = 'noopener noreferrer';
           joinBtn.className = 'btn btn-primary btn-sm';
           joinBtn.textContent = 'Присоединиться';
-          const joinLink = document.createElement('span');
-          joinLink.className = 'archive-join-link';
-          joinLink.textContent = inviteUrl.replace('https://', '');
-          joinWrap.appendChild(joinBtn);
-          joinWrap.appendChild(joinLink);
-          card.dataset.join = '1';
-          bottomRow.appendChild(joinWrap);
+          actions.appendChild(joinBtn);
         }
-        bottomRow.appendChild(btn);
+        actions.appendChild(btn);
+        bottomRow.appendChild(actions);
 
         card.appendChild(topRow);
         card.appendChild(titleEl);
