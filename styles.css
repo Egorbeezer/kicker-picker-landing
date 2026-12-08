@@ -749,7 +749,7 @@ p {
 
 .search-clear {
   position: absolute;
-  right: 44px;
+  right: 12px;
   width: 24px;
   height: 24px;
   border-radius: 999px;
@@ -763,6 +763,10 @@ p {
   align-items: center;
   justify-content: center;
   transition: background-color 150ms ease-out;
+}
+
+.search-clear[hidden] {
+  display: none;
 }
 
 .search-clear:hover {
@@ -786,6 +790,11 @@ p {
   align-items: center;
   justify-content: center;
   pointer-events: none;
+}
+
+.search-field:focus-within .search-kbd,
+.search-field:has(.search-clear:not([hidden])) .search-kbd {
+  display: none;
 }
 
 .sort-segmented {
