@@ -100,6 +100,10 @@ p {
   color: var(--accent);
 }
 
+:root[data-theme="light"] .brand-kicker {
+  color: #8fdc5e;
+}
+
 .brand-picker {
   color: var(--text);
 }
