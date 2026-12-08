@@ -420,7 +420,7 @@ function renderCityGroups(filtered, container) {
         btn.textContent = 'Открыть Live ↗';
         const actions = document.createElement('div');
         actions.className = 'archive-actions';
-        if (kind !== 'finished' && t.id) {
+        if (kind !== 'finished' && t.status !== 'PLAYOFF' && t.id) {
           const joinBtn = document.createElement('a');
           joinBtn.href = `https://t.me/kickerpickerbot?start=${encodeURIComponent(t.id)}`;
           joinBtn.target = '_blank';
