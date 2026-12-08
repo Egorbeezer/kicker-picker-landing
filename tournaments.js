@@ -461,6 +461,13 @@ function resetFilters() {
   renderAll();
 }
 
+const LIVE_ORIGIN = 'https://live.xn--e1aahbhbc2bie.xn--p1ai';
+
+function normalizeLiveUrl(url) {
+  if (!url) return '';
+  return String(url).replace(/^https?:\/\/live\.djbeezer\.su(?=\/|$)/i, LIVE_ORIGIN);
+}
+
 async function loadArchive() {
   renderAll();
   try {
@@ -473,9 +480,11 @@ async function loadArchive() {
         const seen = new Set();
         const merged = [];
         for (const item of [...remote, ...MANUAL_TOURNAMENTS]) {
-          if (!item || !item.liveUrl || seen.has(item.liveUrl)) continue;
-          seen.add(item.liveUrl);
-          merged.push(item);
+          if (!item || !item.liveUrl) continue;
+          const liveUrl = normalizeLiveUrl(item.liveUrl);
+          if (seen.has(liveUrl)) continue;
+          seen.add(liveUrl);
+          merged.push({ ...item, liveUrl });
         }
         allTournaments = merged;
       }
