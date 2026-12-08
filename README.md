@@ -6,8 +6,10 @@
 
 Сайт автоматически публикуется на **GitHub Pages** при каждом пуше в `main` через [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
 
-## Как подключить свой домен позже
+## Домен
 
-1. Добавьте в корень репозитория файл `CNAME` с вашим доменом (например, `kickerpicker.ru`) или укажите его в **Settings → Pages → Custom domain**.
-2. Настройте DNS-записи у регистратора домена (A-записи GitHub Pages или `CNAME` на `egorbeezer.github.io`).
-3. Включите **Enforce HTTPS** в настройках Pages.
+Сайт привязан к домену **кикерпикер.рф** (`xn--e1aahbhbc2bie.xn--p1ai`):
+
+1. В корне репозитория лежит файл `CNAME` с Punycode-доменом `xn--e1aahbhbc2bie.xn--p1ai`.
+2. У регистратора настроены A-записи GitHub Pages для `@` и `CNAME` на `egorbeezer.github.io` для `www`.
+3. В настройках **Settings → Pages** включён **Enforce HTTPS**.
