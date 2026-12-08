@@ -2,9 +2,12 @@
   --bg: #121511;
   --bg-2: #1c201a;
   --bg-3: #272c24;
+  --header-bg: rgba(18, 21, 17, 0.92);
   --text: #f7f8f6;
   --muted: #9fa39d;
   --accent: #9fe870;
+  --accent-hover: #aef082;
+  --accent-ink: #9fe870;
   --on-accent: #163300;
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.14);
@@ -14,6 +17,24 @@
   --radius-btn: 999px;
   --font-display: 'Unbounded', system-ui, -apple-system, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-2: #f2f5f7;
+  --bg-3: #e6eaee;
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --text: #0e0f0c;
+  --muted: #5d605d;
+  --accent: #9fe870;
+  --accent-hover: #8fdc5e;
+  --accent-ink: #2f5711;
+  --on-accent: #163300;
+  --border: rgba(14, 15, 12, 0.08);
+  --border-strong: rgba(14, 15, 12, 0.14);
+  --accent-soft: rgba(159, 232, 112, 0.28);
+  color-scheme: light;
 }
 
 *,
@@ -68,7 +89,7 @@ p {
 }
 
 .brand-kicker {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .brand-picker {
@@ -108,7 +129,7 @@ p {
 }
 
 .btn-primary:hover {
-  background-color: #aef082;
+  background-color: var(--accent-hover);
 }
 
 .btn-secondary {
@@ -137,7 +158,7 @@ p {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgba(18, 21, 17, 0.92);
+  background-color: var(--header-bg);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -148,6 +169,31 @@ p {
   justify-content: space-between;
   gap: 24px;
   height: 72px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-2);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.theme-toggle:hover {
+  background-color: var(--bg-3);
 }
 
 .header-nav {
@@ -376,7 +422,7 @@ p {
 }
 
 .format-tab.is-active .format-tab-title {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .format-tab-meta {
@@ -413,7 +459,7 @@ p {
   padding: 6px 12px;
   border-radius: var(--radius-btn);
   background-color: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
   font-size: 13px;
   font-weight: 600;
 }
@@ -441,7 +487,7 @@ p {
 .format-box-label {
   font-size: 13px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-ink);
   margin-bottom: 6px;
 }
 
@@ -468,7 +514,7 @@ p {
 .step-tag {
   font-size: 13px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-ink);
   margin-bottom: 10px;
 }
 
@@ -561,7 +607,7 @@ p {
 }
 
 .footer-links a:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* Responsive */
@@ -626,7 +672,7 @@ p {
 
 /* Archive page */
 .header-nav a.is-current {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .archive-hero {
@@ -856,7 +902,7 @@ p {
   border: 0;
   padding: 0;
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--font-body);
   font-size: 13px;
   font-weight: 600;
@@ -969,7 +1015,7 @@ p {
   padding: 4px 10px;
   border-radius: var(--radius-btn);
   background-color: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
   font-size: 12px;
   font-weight: 600;
 }
