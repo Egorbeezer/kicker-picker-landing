@@ -80,12 +80,20 @@ p {
 /* Brand */
 .brand {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
+  gap: 5px;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 20px;
   letter-spacing: -0.02em;
   line-height: 1;
+}
+
+.brand-mark {
+  height: 1.35em;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
 }
 
 .brand-kicker {
